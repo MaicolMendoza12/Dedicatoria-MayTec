@@ -88,7 +88,7 @@ El usuario ingresa un nombre y el sistema genera una animación 3D romántica pe
 
 🚀 Más proyectos y animaciones:
 
-👉 https://www.tiktok.com/@may_tec_
+👉 https://www.tiktok.com/@may_tec_?is_from_webapp=1&sender_device=pc
 
 </div>
 
