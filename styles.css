@@ -1,0 +1,719 @@
+/* ============================================
+   DEDICATORIA 3D — May-Tec
+   Estilos Profesionales Completos
+   ============================================ */
+
+/* ── Reset ── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: #000;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   CANVAS 3D
+   ============================================ */
+#canvas3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: none;
+}
+
+/* ============================================
+   PANTALLA DE INICIO
+   ============================================ */
+#intro-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(120, 0, 50, 0.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(80, 0, 120, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(150, 0, 30, 0.15) 0%, transparent 50%),
+        linear-gradient(180deg, #050008 0%, #0a0012 40%, #0d0018 100%);
+    transition: opacity 1s ease, transform 0.8s ease;
+    overflow: hidden;
+}
+
+#intro-screen.fade-out {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+/* ── Anillos decorativos giratorios ── */
+.deco-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    pointer-events: none;
+}
+
+.ring-1 {
+    width: 500px; height: 500px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-color: rgba(255, 45, 85, 0.08);
+    animation: spinRing 20s linear infinite;
+}
+
+.ring-2 {
+    width: 650px; height: 650px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-color: rgba(196, 77, 255, 0.06);
+    animation: spinRing 30s linear infinite reverse;
+}
+
+.ring-3 {
+    width: 800px; height: 800px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-color: rgba(255, 107, 157, 0.04);
+    animation: spinRing 40s linear infinite;
+}
+
+@keyframes spinRing {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── Partículas de fondo CSS ── */
+.particles-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.particle-dot {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatParticle linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 0.8; }
+    100% {
+        transform: translateY(-10vh) scale(1) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ── Corazones flotantes ── */
+.floating-heart {
+    position: absolute;
+    font-size: 14px;
+    animation: heartFloat linear infinite;
+    pointer-events: none;
+    opacity: 0;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(100vh) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    5% { opacity: 0.6; }
+    50% { opacity: 0.4; }
+    95% { opacity: 0.1; }
+    100% {
+        transform: translateY(-10vh) scale(1.2) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* ── Contenido principal ── */
+.intro-content {
+    text-align: center;
+    z-index: 5;
+    padding: 30px 20px;
+    max-width: 520px;
+    width: 92%;
+    animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Logo badge May-Tec ── */
+.logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border-radius: 50px;
+    background: rgba(255, 45, 85, 0.08);
+    border: 1px solid rgba(255, 45, 85, 0.15);
+    margin-bottom: 24px;
+    animation: fadeInUp 1s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.logo-icon {
+    font-size: 1rem;
+}
+
+.logo-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ff6b9d, #c44dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Título ── */
+.title-glow {
+    margin-bottom: 16px;
+    line-height: 1.1;
+    animation: fadeInUp 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.title-line-1 {
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff2d55, #ff6b9d, #ff8abf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(255, 45, 85, 0.5));
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.title-line-2 {
+    display: block;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #c44dff, #ff6b9d, #ff2d55);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 25px rgba(196, 77, 255, 0.4));
+    letter-spacing: 3px;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 45, 85, 0.4)); }
+    50% { filter: drop-shadow(0 0 50px rgba(255, 45, 85, 0.8)); }
+}
+
+/* ── Subtítulo ── */
+.subtitle {
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 36px;
+    letter-spacing: 0.3px;
+    line-height: 1.6;
+    font-weight: 300;
+    animation: fadeInUp 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Input y botón ── */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    animation: fadeInUp 1s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#name-input {
+    width: 100%;
+    padding: 16px 20px 16px 48px;
+    font-size: 1.05rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(20px);
+}
+
+#name-input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+    font-weight: 300;
+}
+
+#name-input:focus {
+    border-color: rgba(255, 45, 85, 0.5);
+    box-shadow:
+        0 0 0 4px rgba(255, 45, 85, 0.08),
+        0 0 30px rgba(255, 45, 85, 0.15),
+        inset 0 0 20px rgba(255, 45, 85, 0.03);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.input-line {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff2d55, #c44dff);
+    border-radius: 2px;
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+}
+
+#name-input:focus ~ .input-line {
+    width: 80%;
+}
+
+/* Botón principal */
+#start-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 44px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #ff2d55 0%, #c44dff 100%);
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(255, 45, 85, 0.3);
+}
+
+.btn-shine {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+#start-btn:hover .btn-shine {
+    left: 100%;
+}
+
+#start-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+        0 8px 35px rgba(255, 45, 85, 0.4),
+        0 0 60px rgba(196, 77, 255, 0.2);
+}
+
+#start-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.3) rotate(15deg); }
+}
+
+/* ── Feature tags ── */
+.features {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 28px;
+    animation: fadeInUp 1s 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.feature-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50px;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.feature-tag:hover {
+    border-color: rgba(255, 45, 85, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 45, 85, 0.05);
+}
+
+.feature-tag span {
+    font-size: 0.8rem;
+}
+
+/* ── Footer del intro ── */
+.intro-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    z-index: 5;
+    animation: fadeInUp 1s 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.footer-line {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 45, 85, 0.3), transparent);
+    margin: 0 auto 12px;
+}
+
+.footer-brand {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.25);
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+
+.footer-brand strong {
+    background: linear-gradient(135deg, #ff6b9d, #c44dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* ============================================
+   INDICADOR DE PROGRESO
+   ============================================ */
+#phase-indicator {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+
+#phase-indicator.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.phase-bar {
+    width: 120px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0 auto 8px;
+}
+
+.phase-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff2d55, #c44dff);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 45, 85, 0.5);
+}
+
+.phase-label {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* ============================================
+   OVERLAY DE MENSAJES FINALES
+   ============================================ */
+#message-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(20, 0, 30, 0.5) 0%, transparent 70%);
+}
+
+#message-overlay.hidden {
+    display: none;
+}
+
+.msg-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Estrellitas de fondo del overlay */
+.stars-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+}
+
+.star-dot {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.msg-line {
+    opacity: 0;
+    transform: translateY(40px) scale(0.7);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    text-align: center;
+    padding: 0 20px;
+}
+
+.msg-line.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.msg-para {
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 0 40px rgba(255, 45, 85, 0.7);
+    letter-spacing: 2px;
+}
+
+.msg-love {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.2rem, 8vw, 4rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff2d55, #ff6b9d, #c44dff, #ff2d55);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 35px rgba(255, 45, 85, 0.6));
+    animation: shimmer 4s linear infinite;
+    line-height: 1.3;
+}
+
+.msg-sub {
+    font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
+}
+
+/* Corazones decorativos del mensaje */
+.msg-hearts {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.msg-hearts.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.msg-hearts span {
+    font-size: 1.3rem;
+    animation: heartBounce 1.5s ease-in-out infinite;
+}
+
+.msg-hearts span:nth-child(1) { animation-delay: 0s; }
+.msg-hearts span:nth-child(2) { animation-delay: 0.15s; }
+.msg-hearts span:nth-child(3) { animation-delay: 0.3s; }
+.msg-hearts span:nth-child(4) { animation-delay: 0.45s; }
+.msg-hearts span:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes heartBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.2); }
+}
+
+/* Botón restart */
+#restart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+    padding: 14px 32px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(255, 45, 85, 0.15), rgba(196, 77, 255, 0.15));
+    border: 1px solid rgba(255, 45, 85, 0.25);
+    border-radius: 16px;
+    cursor: pointer;
+    pointer-events: all;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    transform: translateY(20px);
+    backdrop-filter: blur(10px);
+}
+
+#restart-btn.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+}
+
+#restart-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 45, 85, 0.3), rgba(196, 77, 255, 0.3));
+    box-shadow: 0 4px 25px rgba(255, 45, 85, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Footer del overlay */
+.overlay-footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.overlay-footer p {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+
+.overlay-footer strong {
+    background: linear-gradient(135deg, #ff6b9d, #c44dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* ============================================
+   RESPONSIVE - FORMATO VERTICAL 9:16
+   ============================================ */
+@media (max-width: 480px) {
+    .intro-content {
+        padding: 20px 16px;
+    }
+
+    #start-btn {
+        padding: 14px 34px;
+        font-size: 0.95rem;
+    }
+
+    #name-input {
+        padding: 14px 16px 14px 44px;
+        font-size: 0.95rem;
+    }
+
+    .features {
+        gap: 6px;
+    }
+
+    .feature-tag {
+        padding: 5px 10px;
+        font-size: 0.65rem;
+    }
+
+    .deco-ring { display: none; }
+}
+
+@media (max-height: 600px) {
+    .subtitle { margin-bottom: 20px; }
+    .features { margin-top: 16px; }
+    .logo-badge { margin-bottom: 14px; }
+}
+
+/* ============================================
+   ANIMACIÓN DE LOADING SHAKE
+   ============================================ */
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+    20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+.shake {
+    animation: shakeError 0.4s ease;
+}

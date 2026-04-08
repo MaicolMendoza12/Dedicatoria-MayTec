@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>💖 Dedicatoria 3D — May-Tec</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ========== PANTALLA DE INICIO ========== -->
+    <div id="intro-screen">
+        <!-- Fondo animado de partículas CSS -->
+        <div class="particles-bg" id="particles-bg"></div>
+
+        <!-- Anillos decorativos giratorios -->
+        <div class="deco-ring ring-1"></div>
+        <div class="deco-ring ring-2"></div>
+        <div class="deco-ring ring-3"></div>
+
+        <!-- Corazones flotantes decorativos -->
+        <div class="floating-hearts" id="floating-hearts"></div>
+
+        <!-- Contenido principal -->
+        <div class="intro-content">
+            <div class="logo-badge">
+                <span class="logo-icon">💎</span>
+                <span class="logo-text">May-Tec</span>
+            </div>
+
+            <h1 class="title-glow">
+                <span class="title-line-1">Dedicatoria</span>
+                <span class="title-line-2">3D ✨</span>
+            </h1>
+
+            <p class="subtitle">Crea una experiencia mágica e inolvidable<br>para esa persona especial</p>
+
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <span class="input-icon">💖</span>
+                    <input 
+                        type="text" 
+                        id="name-input" 
+                        placeholder="Escribe un nombre..."
+                        maxlength="20"
+                        autocomplete="off"
+                    >
+                    <span class="input-line"></span>
+                </div>
+                <button id="start-btn">
+                    <span class="btn-text">Crear dedicatoria</span>
+                    <span class="btn-icon">✨</span>
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+
+            <div class="features">
+                <div class="feature-tag"><span>🌀</span> Portal 3D</div>
+                <div class="feature-tag"><span>💫</span> Galaxia</div>
+                <div class="feature-tag"><span>❤️</span> Corazón</div>
+                <div class="feature-tag"><span>✨</span> Magia</div>
+            </div>
+        </div>
+
+        <!-- Marca inferior -->
+        <footer class="intro-footer">
+            <div class="footer-line"></div>
+            <p class="footer-brand">Desarrollado con ❤️ por <strong>May-Tec</strong></p>
+        </footer>
+    </div>
+
+    <!-- ========== CANVAS 3D ========== -->
+    <canvas id="canvas3d"></canvas>
+
+    <!-- ========== INDICADOR DE PROGRESO ========== -->
+    <div id="phase-indicator" class="hidden">
+        <div class="phase-bar">
+            <div class="phase-fill" id="phase-fill"></div>
+        </div>
+        <p class="phase-label" id="phase-label"></p>
+    </div>
+
+    <!-- ========== OVERLAY DE MENSAJES FINALES ========== -->
+    <div id="message-overlay" class="hidden">
+        <div class="stars-bg" id="stars-bg"></div>
+        <div class="msg-container">
+            <p class="msg-line msg-para">Para ti ❤️</p>
+            <p class="msg-line msg-love" id="msg-love"></p>
+            <p class="msg-line msg-sub">Esta dedicatoria fue creada especialmente para ti</p>
+            <div class="msg-hearts">
+                <span>💖</span><span>💕</span><span>💗</span><span>💖</span><span>💕</span>
+            </div>
+            <button id="restart-btn">
+                <span>Crear otra dedicatoria</span>
+                <span>💫</span>
+            </button>
+        </div>
+        <footer class="overlay-footer">
+            <p>Hecho con ❤️ por <strong>May-Tec</strong></p>
+        </footer>
+    </div>
+
+    <!-- ========== AUDIO ========== -->
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
